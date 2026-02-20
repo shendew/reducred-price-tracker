@@ -12,10 +12,12 @@
             <span class="block sm:inline">{{ session('success') }}</span>
         </div>
     @endif
-    <nav class="w-full h-18 bg-red-200 shadow-md px-4">
+    <nav class="w-full h-18 bg-red-200 shadow-md px-5 ">
         <header class="w-full h-full flex items-center justify-between">
-            <h1 class="text-2xl font-bold">URL Price Tracker</h1>
-            <a href="{{ route('profile',Auth::user()->id) }}"><x-tni-user/></a>
+            <a href="{{ route('url.dashboard') }}" class="text-2xl font-bold">URL Price Tracker</a>
+            @auth
+            <a href="{{ route('profile',Auth::user()->id) }}"><x-tni-user class="w-5 h-5"/></a>
+            @endauth
         </header>
     </nav>
     <div class="w-2/3 mx-auto my-5">
